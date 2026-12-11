@@ -1,0 +1,189 @@
+{
+  "title": "edata",
+  "entity": {
+    "button": {
+      "soft_reset": {
+        "name": "Konpondu Home Assistanten estatistikak"
+      },
+      "import_all_data": {
+        "name": "Behartu sinkronizazioa"
+      }
+    },
+    "sensor": {
+      "month_kwh": {
+        "name": "Hileko kontsumoa"
+      },
+      "last_month_kwh": {
+        "name": "Azken hileko kontsumoa"
+      },
+      "yesterday_kwh": {
+        "name": "Atzoko kontsumoa"
+      },
+      "last_day_kwh": {
+        "name": "Erregistratutako azken kontsumoa"
+      },
+      "month_surplus_kwh": {
+        "name": "Hileko soberakina"
+      },
+      "last_month_surplus_kwh": {
+        "name": "Azken hileko soberakina"
+      },
+      "yesterday_surplus_kwh": {
+        "name": "Atzoko soberakina"
+      },
+      "last_day_surplus_kwh": {
+        "name": "Erregistratutako azken soberakina"
+      },
+      "max_power_kw": {
+        "name": "Erregistratutako potentzia maximoa"
+      },
+      "month_eur": {
+        "name": "Hileko kostua"
+      },
+      "last_month_eur": {
+        "name": "Azken hileko kostua"
+      },
+      "info": {
+        "name": "Hornikuntzaren informazioa"
+      }
+    }
+  },
+  "config": {
+    "abort": {
+      "already_configured": "CUPS hori dagoeneko konfiguratuta dago",
+      "unknown": "Errore ezezaguna gertatu da",
+      "invalid_auth": "Datadisek erabiltzaile-izena edo pasahitza baztertu ditu. Egiaztatu erabiltzaile-izena zure IFZa/AIZa dela eta pasahitza datadis.es webgunean erabiltzen duzuna dela (noizean behin iraungitzen da).",
+      "cannot_connect": "Ezin izan da Datadisekin konektatu, edo ez du erantzuten. Saiatu berriro geroago.",
+      "invalid_cups": "CUPS baliogabea",
+      "no_supplies_found": "Ez da hornikuntzarik aurkitu kontu honetan. Hornikuntzak baimena eman dizun beste pertsona batenak badira, idatzi haren IFZa baimendutako IFZaren eremuan.",
+      "all_configured": "Kontu honetako hornikuntza guztiak dagoeneko konfiguratuta daude.",
+      "reauth_successful": "Pasahitza eguneratu da. Integrazioa berriro kargatu da."
+    },
+    "error": {
+      "already_configured": "CUPS hau dagoeneko konfiguratuta dago",
+      "unknown": "Errore ezezaguna gertatu da",
+      "invalid_auth": "Datadisek erabiltzaile-izena edo pasahitza baztertu ditu. Egiaztatu erabiltzaile-izena zure IFZa/AIZa dela eta pasahitza datadis.es webgunean erabiltzen duzuna dela (noizean behin iraungitzen da).",
+      "cannot_connect": "Ezin izan da Datadisekin konektatu, edo ez du erantzuten. Saiatu berriro geroago.",
+      "invalid_cups": "CUPS baliogabea",
+      "no_supplies_found": "Ez da hornikuntzarik aurkitu kontu honetan. Hornikuntzak baimena eman dizun beste pertsona batenak badira, idatzi haren IFZa baimendutako IFZaren eremuan."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "password": "Pasahitza",
+          "username": "Erabiltzaile-izena",
+          "authorized_nif": "Baimendutako IFZa"
+        },
+        "data_description": {
+          "username": "datadis.es webgunean saioa hasteko erabiltzen duzun IFZa/AIZa.",
+          "password": "Zure datadis.es pasahitza.",
+          "authorized_nif": "Hornikuntzak Datadisen baimena eman dizun beste pertsona batenak badira soilik: haren IFZa. Utzi hutsik titularra zu bazara."
+        },
+        "title": "Konfiguratu integrazioa"
+      },
+      "choosecups": {
+        "title": "Hautatu CUPSa",
+        "data": {
+          "cups": "CUPS"
+        },
+        "data_description": {
+          "cups": "Gehitu nahi duzun hornikuntza. Dagoeneko konfiguratuta daudenak ez dira zerrendan agertzen."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autentifikatu berriro Datadisen",
+        "description": "Datadisek {username} erabiltzailearen pasahitza baztertu du. Idatzi datadis.es webguneko uneko pasahitza; integrazioak utzitako lekutik jarraituko du.",
+        "data": {
+          "password": "Pasahitza"
+        },
+        "data_description": {
+          "password": "Zure datadis.es pasahitza."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurazioa",
+        "data": {
+          "sync_mode": "Datadisekiko sinkronizazioa",
+          "cycle_start_day": "Zure fakturazio-zikloaren lehen eguna (1etik 30era)",
+          "billing": "Gaitu fakturazioa",
+          "pvpc": "PVPC",
+          "debug": "Gaitu arazketa",
+          "surplus": "Kalkulatu soberakina (PVPCrekin ez da onartzen)"
+        },
+        "data_description": {
+          "sync_mode": "Datuak egunean behin sinkronizatzen dira, Datadisek ez baitu kontsulta bera errepikatzen 24 h igaro arte.\n\n**Automatikoa:** atzoko datuak ez badaude, hurrengo egunean 30 minutu geroago saiatzen da, Datadisek datuak zein ordutan dituen aurkitu arte.\n\n**Ordu finko batean:** beti zuk aukeratutako orduan.\n\n⚠️ Aukera hau aldatu ondoren, 24 eta 48 h artean igaro daitezke hurrengo sinkronizazioa egin arte."
+        }
+      },
+      "sync_time": {
+        "title": "Sinkronizazio-ordua",
+        "description": "Bi sinkronizazioren artean gutxienez 24 h igaro behar dira; beraz, hurrengoa azkenaren ondorengo 24 eta 48 h artean irits daiteke.",
+        "data": {
+          "sync_time": "Ordua"
+        },
+        "data_description": {
+          "sync_time": "Ordu horretan Datadisek oraindik atzoko daturik ez badu, hurrengo eguneko sinkronizazioarekin iritsiko dira."
+        }
+      },
+      "costs": {
+        "title": "Fakturazioa",
+        "description": "Idatzi prezioak **zergarik gabe**, zure fakturan edo kontratuan agertzen diren bezala. Elektrizitatearen gaineko zerga eta BEZa geroago aplikatzen dira, formuletan.",
+        "data": {
+          "p1_kw_year_eur": "P1 potentzia (€/kW·urte)",
+          "p2_kw_year_eur": "P2 potentzia (€/kW·urte)",
+          "meter_month_eur": "Kontagailuaren alokairua (€/hilabete)",
+          "market_kw_year_eur": "Merkaturatze-marjina (€/kW·urte)",
+          "electricity_tax": "Elektrizitatearen gaineko zerga (biderkatzailea)",
+          "iva_tax": "BEZa (biderkatzailea)",
+          "p1_kwh_eur": "P1 energia, puntakoa (€/kWh)",
+          "p2_kwh_eur": "P2 energia, laua (€/kWh)",
+          "p3_kwh_eur": "P3 energia, haranekoa (€/kWh)"
+        },
+        "data_description": {
+          "p1_kw_year_eur": "Puntako aldian kontratatutako potentziaren prezioa, zergarik gabe. Zure fakturan €/kW·egun agertzen bada, biderkatu 365ez.",
+          "p2_kw_year_eur": "Haraneko aldian kontratatutako potentziaren prezioa, zergarik gabe. Zure fakturan €/kW·egun agertzen bada, biderkatu 365ez.",
+          "meter_month_eur": "Neurketa-ekipoaren alokairua, BEZik gabe. Zure fakturan eguneko agertzen bada, biderkatu 30ez.",
+          "market_kw_year_eur": "Merkaturatze-marjina kontratatutako kW bakoitzeko, zergarik gabe. Formula lehenetsiak P1 potentziari gehitzen dio.",
+          "electricity_tax": "Elektrizitatearen gaineko zerga berezia, biderkatzaile gisa: 1.0511 % 5,11 da.",
+          "iva_tax": "BEZa, biderkatzaile gisa: 1.21 % 21 da, eta 1.10, % 10.",
+          "p1_kwh_eur": "Energiaren prezioa puntako orduetan, zergarik gabe.",
+          "p2_kwh_eur": "Energiaren prezioa ordu lauetan, zergarik gabe.",
+          "p3_kwh_eur": "Energiaren prezioa haraneko orduetan, zergarik gabe."
+        }
+      },
+      "formulas": {
+        "title": "Formulak",
+        "description": "Ordu bakoitzerako kalkulatzen diren adierazpenak. Aurreko urratseko balioez gain, `kwh` (orduko kontsumoa), `kwh_eur` (ordu horretako energiaren prezioa), `p1_kw` eta `p2_kw` (kontratatutako potentziak) erabil ditzakezu.",
+        "data": {
+          "energy_formula": "Energia-terminoaren kalkulua (EUR)",
+          "power_formula": "Potentzia-terminoaren kalkulua (EUR)",
+          "others_formula": "Beste gastu batzuen terminoaren kalkulua (EUR)"
+        }
+      },
+      "confirm": {
+        "title": "Simulazioa (zergekin)",
+        "description": "Azken hilabete osoaren simulazioa, **zergekin**. Kontsumoa duten orduak soilik fakturatzen dira (eta prezioa dutenak, PVPC erabiltzen baduzu): aldiak hilabeteko ordu guztiak hartzen ez baditu, zenbatekoa zure benetako faktura baino txikiagoa izango da.",
+        "data": {
+          "period": "Simulatutako aldia (datuak dituzten orduak / hilabeteko orduak)",
+          "value_eur": "Faktura (€)",
+          "energy_term": "Energia-terminoa (€)",
+          "power_term": "Potentzia-terminoa (€)",
+          "others_term": "Beste gastu batzuk (adib., kontagailua, €)",
+          "apply_from": "Eguneratu fakturak data honetatik aurrera...",
+          "confirm": "Berretsi aldaketak"
+        }
+      }
+    }
+  },
+  "selector": {
+    "sync_mode": {
+      "options": {
+        "auto": "Automatikoa: Datadisek atzoko datuak zein ordutan dituen bilatzen du",
+        "fixed": "Ordu finko batean"
+      }
+    }
+  }
+}
