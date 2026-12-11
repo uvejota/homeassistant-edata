@@ -14,7 +14,7 @@
         "name": "Consumo en el mes"
       },
       "last_month_kwh": {
-        "name": "Consumo durante último mes"
+        "name": "Consumo durante el último mes"
       },
       "yesterday_kwh": {
         "name": "Consumo ayer"
@@ -26,7 +26,7 @@
         "name": "Retorno en el mes"
       },
       "last_month_surplus_kwh": {
-        "name": "Retorno durante último mes"
+        "name": "Retorno durante el último mes"
       },
       "yesterday_surplus_kwh": {
         "name": "Retorno ayer"
@@ -82,7 +82,7 @@
         }
       },
       "choosecups": {
-        "title": "Seleccione el CUPS",
+        "title": "Selecciona el CUPS",
         "data": {
           "cups": "CUPS"
         },
@@ -108,7 +108,7 @@
         "title": "Configuración",
         "data": {
           "sync_mode": "Sincronización con Datadis",
-          "cycle_start_day": "Primer día del ciclo (de 1 a 30)",
+          "cycle_start_day": "Primer día del ciclo de facturación (de 1 a 30)",
           "billing": "Activar facturación",
           "pvpc": "PVPC",
           "debug": "Activar depuración",
@@ -160,7 +160,7 @@
         "data": {
           "energy_formula": "Término de energía (€)",
           "power_formula": "Término de potencia (€)",
-          "others_formula": "Otros gastos (e.g., contador, €)"
+          "others_formula": "Término de otros gastos (€)"
         }
       },
       "confirm": {
@@ -171,7 +171,7 @@
           "value_eur": "Factura (€)",
           "energy_term": "Término de energía (€)",
           "power_term": "Término de potencia (€)",
-          "others_term": "Otros gastos (e.g., contador, €)",
+          "others_term": "Otros gastos (p. ej., contador, €)",
           "apply_from": "Recalcular facturas desde...",
           "confirm": "Confirmar cambios"
         }
