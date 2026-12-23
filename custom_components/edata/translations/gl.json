@@ -110,7 +110,10 @@
         "data": {
           "sync_mode": "Sincronización con Datadis",
           "billing": "Activar facturación",
-          "pvpc": "PVPC"
+          "pvpc": "PVPC",
+          "cycle_start_day": "Primeiro día do ciclo de facturación (do 1 ao 30)",
+          "debug": "Activar a depuración",
+          "surplus": "Calcular os excedentes (incompatible coa tarifa PVPC)"
         },
         "data_description": {
           "sync_mode": "Sincronízase unha vez ao día, porque Datadis non repite unha consulta en menos de 24 h.\n\n**Automática:** se non están os datos de onte, ao día seguinte téntao 30 minutos máis tarde, ata dar coa hora á que Datadis os ten.\n\n**A unha hora fixa:** sempre á hora que escollas.\n\n⚠️ Ao cambiar esta opción, a próxima sincronización pode tardar entre 24 e 48 h."
