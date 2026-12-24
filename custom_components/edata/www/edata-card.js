@@ -1,5 +1,14 @@
 import { LitElement, css, html } from "./vendor/lit-core-3.3.3.min.js";
-import "https://cdnjs.cloudflare.com/ajax/libs/apexcharts/5.3.3/apexcharts.min.js?module";
+
+// ApexCharts (~580 KB) is loaded only when a card draws its first chart, not
+// on every dashboard the card resource is registered for. It is a module of
+// our own, not the window.ApexCharts global that other cards (apexcharts-card)
+// replace with their own version.
+let apexChartsModule;
+function loadApexCharts() {
+  apexChartsModule ??= import("./vendor/apexcharts-5.3.3.esm.js");
+  return apexChartsModule.then((module) => module.default);
+}
 // Set program constants and definitions
 const PROG_NAME = "edata-card";
 const VALID_CHART_TEMPLATES = [
@@ -215,49 +224,67 @@ function getSupplyOptions(hass) {
   return [...options.values()];
 }
 
-// Set apexcharts defaults:
-Apex.xaxis = {
-  type: "datetime",
-  labels: {
-    datetimeUTC: false,
-  },
-};
-
-Apex.chart = {
-  toolbar: {
-    show: false,
-  },
-  zoom: {
-    enabled: false,
-  },
-  animations: {
-    enabled: false,
-  },
-  background: "transparent",
-};
-
-Apex.yaxis = {
-  labels: {
-    formatter: (value) => {
-      return value.toFixed(DEF_ROUND_DECIMALS);
+// Apexcharts defaults, merged into the options of every chart. They are not
+// set on the global `window.Apex`: it is shared with every other ApexCharts on
+// the page (apexcharts-card), which resets or overrides it, and the charts
+// then lose the datetime x axis (raw timestamps) and the y axis rounding.
+const DEF_CHART_OPTIONS = {
+  xaxis: {
+    type: "datetime",
+    labels: {
+      datetimeUTC: false,
     },
   },
-};
-
-Apex.dataLabels = {
-  enabled: false,
-};
-
-Apex.tooltip = {
-  enabled: true,
-  intersect: false,
-  shared: true,
-  onDataHover: {
-    highlightDataSeries: false,
+  chart: {
+    toolbar: {
+      show: false,
+    },
+    zoom: {
+      enabled: false,
+    },
+    animations: {
+      enabled: false,
+    },
+    background: "transparent",
   },
+  yaxis: {
+    labels: {
+      formatter: formatNumber,
+    },
+  },
+  dataLabels: {
+    enabled: false,
+  },
+  tooltip: {
+    enabled: true,
+    intersect: false,
+    shared: true,
+    onDataHover: {
+      highlightDataSeries: false,
+    },
+  },
+  colors: DEF_COLORS,
 };
 
-Apex.colors = DEF_COLORS;
+// at most DEF_ROUND_DECIMALS decimals, none when they are zeros (300, 2.5)
+function formatNumber(value) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return value;
+  return String(Number(value.toFixed(DEF_ROUND_DECIMALS)));
+}
+
+// `defaults` with `options` on top, recursing into plain objects only
+// (arrays, such as series and colors, are replaced)
+function mergeOptions(defaults, options) {
+  const isObject = (v) => v && typeof v === "object" && !Array.isArray(v);
+  const merged = { ...defaults };
+  for (const [key, value] of Object.entries(options ?? {})) {
+    merged[key] =
+      isObject(value) && isObject(defaults[key])
+        ? mergeOptions(defaults[key], value)
+        : value;
+  }
+  return merged;
+}
 
 // what each color is used for in a chart, in `colors` order
 function getSeriesLabels(chart) {
@@ -341,11 +368,8 @@ class EdataCard extends LitElement {
     let backgroundColor = window.getComputedStyle(document.documentElement).getPropertyValue('--card-background-color');
     const isLightTheme = getLuminance(backgroundColor) > 0.5
 
-    if (hass.themes.darkMode || !isLightTheme) {
-      Apex.theme = {
-        mode: "dark",
-      };
-    }
+    this._themeMode =
+      hass.themes.darkMode || !isLightTheme ? "dark" : "light";
 
     // Override locale
     setLocale(hass);
@@ -468,7 +492,7 @@ class EdataCard extends LitElement {
       : DEF_RECORDS_FOR_METHOD[this._aggr];
     this._title = config.title;
 
-    this._colors = config.colors || Apex.colors;
+    this._colors = config.colors || DEF_COLORS;
 
     // the card editor sets every change on the same card: fetch the data
     // again only when it depends on the change
@@ -778,11 +802,15 @@ class EdataCard extends LitElement {
           break;
       }
 
+      const ApexCharts = await loadApexCharts();
       if (query !== this._query) return;
       this.render();
       this._chart = new ApexCharts(
         this.shadowRoot.querySelector("#chart"),
-        chartOptions
+        mergeOptions(DEF_CHART_OPTIONS, {
+          ...chartOptions,
+          theme: { mode: this._themeMode ?? "light" },
+        })
       );
       this._chart.render();
     }
