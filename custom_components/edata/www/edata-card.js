@@ -1,7 +1,14 @@
 import { LitElement, css, html } from "./vendor/lit-core-3.3.3.min.js";
-// a module of our own, not the window.ApexCharts global that other cards
-// (apexcharts-card) replace with their own version
-import ApexCharts from "./vendor/apexcharts-5.3.3.esm.js";
+
+// ApexCharts (~580 KB) is loaded only when a card draws its first chart, not
+// on every dashboard the card resource is registered for. It is a module of
+// our own, not the window.ApexCharts global that other cards (apexcharts-card)
+// replace with their own version.
+let apexChartsModule;
+function loadApexCharts() {
+  apexChartsModule ??= import("./vendor/apexcharts-5.3.3.esm.js");
+  return apexChartsModule.then((module) => module.default);
+}
 // Set program constants and definitions
 const PROG_NAME = "edata-card";
 const VALID_CHART_TEMPLATES = [
@@ -795,6 +802,7 @@ class EdataCard extends LitElement {
           break;
       }
 
+      const ApexCharts = await loadApexCharts();
       if (query !== this._query) return;
       this.render();
       this._chart = new ApexCharts(

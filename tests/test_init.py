@@ -228,9 +228,12 @@ async def test_card_is_served_with_cache_headers(
     assert card.status == 200
     assert "max-age" in card.headers["Cache-Control"]
 
-    # every relative import of the card must resolve to a served file
-    imports = re.findall(r'^import .*?"\./([^"]+)"', await card.text(), re.M)
-    assert imports
+    # every relative import of the card, static or loaded on demand
+    # (`import("./...")`), must resolve to a served file
+    text = await card.text()
+    imports = re.findall(r'^import .*?"\./([^"]+)"', text, re.M)
+    imports += re.findall(r'\bimport\(\s*"\./([^"]+)"', text)
+    assert any(path.startswith("vendor/apexcharts-") for path in imports)
     for path in imports:
         lib = await client.get(f"/edata/{path}")
         assert lib.status == 200, path
